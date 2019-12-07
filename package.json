@@ -2,7 +2,7 @@
   "name": "acode-plugin-selectcdn",
   "version": "1.2.0",
   "description": "Streamlines CDN dependency management within web projects in Acode.",
-  "main": "dist/main.js",
+  "main": "dev/main.js",
   "repository": {
     "type": "git",
     "url": "https://github.com/Pro-Bandey/SelectCDN.git"
