@@ -9,6 +9,10 @@
 		"skipLibCheck": true,
 		"outDir": "dist"
 	},
+	"include": [
+		"src/**/*",
+		".acode/**/*"
+	],
 	"exclude": [
 		"./dist/**/*",
 		"./postcss.config.js"

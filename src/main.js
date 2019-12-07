@@ -1,4 +1,4 @@
-import plugin from '../plugin.json';
+import plugin from './plugin.json';
 
 class SelectCDNPlugin {
   constructor() {
