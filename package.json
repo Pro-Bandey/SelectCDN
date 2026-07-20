@@ -1,6 +1,6 @@
 {
   "name": "acode-pb-selectcdn",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Streamlines CDN dependency management within web projects in Acode.",
   "main": "dist/main.js",
   "repository": {

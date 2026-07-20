@@ -145,31 +145,31 @@ class SelectCDNPlugin {
   render() {
     this.$page.innerHTML = `
       <style>
-        .scdn-wrap { display: flex; flex-direction: column; height: 100%; background: var(--bg-color, #1a1a1a); color: var(--text-color, #fff); font-family: sans-serif; }
-        .scdn-header { padding: 12px; background: var(--secondary-bg-color, #242424); border-bottom: 1px solid var(--border-color, #333); }
+        .scdn-wrap { display: flex; flex-direction: column; height: 100%; background: #1a1a1a; color: var(--text-color, #fff); font-family: sans-serif; }
+        .scdn-header { padding: 12px; background: var(--background-color, #242424); border-bottom: 1px solid var(--border-color, #333); }
         .scdn-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
         .scdn-brand { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 1.1rem; }
         .scdn-logo-img { width: 22px; height: 22px; }
         .scdn-brand-2 { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 1rem; }
-        .scdn-count-badge { font-size: 0.65rem; background: var(--active-color, #10b981); color: #000; padding: 2px 6px; border-radius: 10px; }
+        .scdn-count-badge {font-size: 0.8rem;background: var(--primary-color, #10b981);color: var(--text);padding: 2px 10px;border-radius: 3px;}
         
         .scdn-search-container { position: relative; margin-bottom: 10px; }
         .scdn-search-input { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color, #444); background: var(--bg-color, #111); color: var(--text-color, #fff); outline: none; }
         
         .scdn-cat-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
         .scdn-cat-row::-webkit-scrollbar { display: none; }
-        .scdn-cat-chip { padding: 5px 12px; border-radius: 20px; background: var(--secondary-bg-color, #333); font-size: 0.75rem; border: 1px solid transparent; white-space: nowrap; cursor: pointer; color: var(--text-color, #fff); }
-        .scdn-cat-chip.scdn-active { background: var(--active-color, #10b981); color: #000; font-weight: bold; }
+        .scdn-cat-chip {padding: 5px 12px;border-radius: 4px;background: var(--background-color, #333);font-size: 0.75rem;border: 1px solid var(--accent);white-space: nowrap;cursor: pointer;color: var(--text-color, #fff);}
+        .scdn-cat-chip.scdn-active { background: var(--primary-color, #10b981); color: #000; font-weight: bold; }
 
         .scdn-content { flex: 1; overflow-y: auto; padding: 12px; }
-        .scdn-section-title { font-size: 0.7rem; color: var(--active-color, #10b981); text-transform: uppercase; margin: 15px 0 8px 0; letter-spacing: 1px; font-weight: bold; }
+        .scdn-section-title { font-size: 0.7rem; color: var(--primary-color, #10b981); text-transform: uppercase; margin: 15px 0 8px 0; letter-spacing: 1px; font-weight: bold; }
 
         .scdn-loader-spinner { display: flex; justify-content: center; align-items: center; margin: 15px 0; }
         .scdn-spinner { width: 24px; height: 24px; border: 3px solid rgba(255, 255, 255, 0.1); border-top-color: var(--active-color, #10b981); border-radius: 50%; animation: scdn-spin 0.8s linear infinite; }
         @keyframes scdn-spin { to { transform: rotate(360deg); } }
 
-        .scdn-card { background: var(--secondary-bg-color, #242424); border-radius: 8px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--border-color, #333); transition: 0.2s; }
-        .scdn-card:hover { border-color: var(--active-color, #10b981); }
+        .scdn-card { background: var(--background-color, #242424); border-radius: 8px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--border-color, #333); transition: 0.2s; }
+        .scdn-card:hover { border-color: var(--primary-color, #10b981); }
         .scdn-card-main { display: flex; justify-content: space-between; align-items: flex-start; }
         .scdn-card-lib { display: flex; align-items: center; gap: 12px; }
         .scdn-card-icon-box { width: 40px; height: 40px; background: var(--bg-color, #1a1a1a); border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; border: 1px solid var(--border-color, #333); }
@@ -196,14 +196,14 @@ class SelectCDNPlugin {
         .scdn-custom-input { background: var(--bg-color, #111); border: 1px solid var(--border-color, #444); color: #fff; padding: 8px; border-radius: 4px; font-size: 0.8rem; width: 100%; outline: none; }
         .scdn-custom-input:focus { border-color: var(--active-color, #10b981); }
 
-        .scdn-bundle-fab { position: fixed; bottom: 20px; right: 20px; background: var(--active-color, #10b981); color: #000; width: 56px; height: 56px; border-radius: 28px; display: none; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.4); border: none; z-index: 99; cursor: pointer; }
+        .scdn-bundle-fab { position: fixed; bottom: 20px; right: 20px; background: var(--primary-color, #10b981); color: #000; width: 55px; height: 55px; border-radius: 8px; display: none; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.4); border: none; z-index: 99; cursor: pointer; }
         .scdn-bundle-fab.scdn-show { display: flex; }
-        .scdn-bundle-fab svg { width: 24px; height: 24px; }
+        .scdn-bundle-fab svg { width: 35px; height: 35px; }
 
         .scdn-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
         .scdn-modal.scdn-show { display: flex; }
-        .scdn-modal-box { background: var(--secondary-bg-color, #242424); width: 100%; max-width: 400px; padding: 20px; border-radius: 12px; border: 1px solid var(--border-color, #333); }
-        .scdn-modal-code { background: #000; padding: 12px; border-radius: 6px; font-family: monospace; font-size: 0.75rem; color: #10b981; overflow: auto; margin: 15px 0; white-space: pre-wrap; word-break: break-all; max-height: 250px; border: 1px solid #333; }
+        .scdn-modal-box { background: var(--background-color, #242424); width: 100%; max-width: 400px; padding: 20px; border-radius: 10px; border: 1px solid var(--border-color, #333); }
+        .scdn-modal-code { background: var(--background-color, #000); padding: 12px; border-radius: 4px; font-family: monospace; font-size: 0.75rem; color: #10b981; overflow: auto; margin: 15px 0; white-space: pre-wrap; word-break: break-all; max-height: 250px; border: 1px solid #333; }
       </style>
 
       <div class="scdn-wrap">
@@ -217,7 +217,7 @@ class SelectCDNPlugin {
             </div>
           </div>
           <div class="scdn-search-container">
-            <input type="text" class="scdn-search-input" id="scdn-search" placeholder="Search curated, custom or cdnjs..." autocomplete="off">
+            <input type="search" class="scdn-search-input" id="scdn-search" placeholder="Search curated, custom or cdnjs..." autocomplete="off">
           </div>
           <div class="scdn-cat-row" id="scdn-cat-row"></div>
         </div>
@@ -460,7 +460,7 @@ class SelectCDNPlugin {
             <input type="text" id="scdn-cust-url" placeholder="CDN Link/URL" class="scdn-custom-input" autocomplete="off">
             <input type="text" id="scdn-cust-script" placeholder="HTML script/link tag (or leave blank to auto-generate)" class="scdn-custom-input" autocomplete="off">
             <input type="text" id="scdn-cust-docs" placeholder="Documentation URL (Optional)" class="scdn-custom-input" autocomplete="off">
-            <button class="scdn-badge scdn-primary" id="scdn-save-custom-btn" style="width: 100%; border: none; padding: 10px; display: block; text-align: center;">Save Library</button>
+            <button class="scdn-badge scdn-primary" id="scdn-save-custom-btn" style="width: 100%; border: none; padding: 10px; display: block; text-align: center;border:0.2px solid var(--primary-color);">Save Library</button>
           </div>
         </div>
       `;
