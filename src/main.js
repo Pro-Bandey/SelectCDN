@@ -35,7 +35,8 @@ class SelectCDNPlugin {
       copy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>`,
       link: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 00 7.07 7.07l1.71-1.71"/></svg>`,
       box: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>`,
-      download: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>`
+      download: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>`,
+      scdbLoader: '<svg class="scdn-loader" viewBox="0 0 24 24"><rect x="11" y="1" width="2" height="5" opacity=".14"/><rect x="11" y="1" width="2" height="5" transform="rotate(30 12 12)" opacity=".29"/><rect x="11" y="1" width="2" height="5" transform="rotate(60 12 12)" opacity=".43"/><rect x="11" y="1" width="2" height="5" transform="rotate(90 12 12)" opacity=".57"/><rect x="11" y="1" width="2" height="5" transform="rotate(120 12 12)" opacity=".71"/><rect x="11" y="1" width="2" height="5" transform="rotate(150 12 12)" opacity=".86"/><rect x="11" y="1" width="2" height="5" transform="rotate(180 12 12)"/></svg>'
     };
 
     this.selected = [];
@@ -145,65 +146,73 @@ class SelectCDNPlugin {
   render() {
     this.$page.innerHTML = `
       <style>
-        .scdn-wrap { display: flex; flex-direction: column; height: 100%; background: #1a1a1a; color: var(--text-color, #fff); font-family: sans-serif; }
-        .scdn-header { padding: 12px; background: var(--background-color, #242424); border-bottom: 1px solid var(--border-color, #333); }
+        :root{ --primaryColor:var(--primary-color); --activeColor:var(--active-color); --textColor:var(--text-color); --backgroundColor:var(--background-color); --borderColor:var(--border-color);}
+        
+        .scdn-wrap { display: flex; flex-direction: column; height: 100%; background:var(--backgroundColor, #242424); color: var(--textColor, #f4f4f4); font-family: sans-serif; }
+        .scdn-header { padding: 12px; background: var(--backgroundColor, #242424); border-bottom: 1px solid var(--borderColor, #444444); }
         .scdn-top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .scdn-brand { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 1.1rem; }
-        .scdn-logo-img { width: 22px; height: 22px; }
-        .scdn-brand-2 { display: flex; align-items: center; gap: 10px; font-weight: bold; font-size: 1rem; }
-        .scdn-count-badge {font-size: 0.8rem;background: var(--primary-color, #10b981);color: var(--text);padding: 2px 10px;border-radius: 3px;}
-        
+        .scdn-brand { display: flex; align-items: center; gap: 5px; font-weight: bold; font-size: 1.1rem; }
+        .scdn-logo-img { width: 25px; height: 25px; }
+        .scdn-brand-2 { display: flex; align-items: center; gap: 5px; font-weight: bold; font-size: 1rem; }
+        .scdn-count-badge {font-size: 0.8rem;background: var(--activeColor, #00ddaa);color: var(--textColor, #f4f4f4);padding: 2px 10px;border-radius: 10px;}
+        .scdn-brand-2 .scdn-btn-action.scdn-active:hover { transform: rotate(30deg) scale(1.1)}
+
         .scdn-search-container { position: relative; margin-bottom: 10px; }
-        .scdn-search-input { width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border-color, #444); background: var(--bg-color, #111); color: var(--text-color, #fff); outline: none; }
-        
+        .scdn-search-input { width: 100%; padding: 10px; border-radius: 15px; border: 1px solid var(--borderColor, #444444); background: var(--backgroundColor, #242424); color: var(--textColor, #f4f4f4); outline: none; }
+        .scdn-search-input:focus, .scdn-search-input:hover {border-color: var(--activeColor, #00ddaa); outline: none;}
         .scdn-cat-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
         .scdn-cat-row::-webkit-scrollbar { display: none; }
-        .scdn-cat-chip {padding: 5px 12px;border-radius: 4px;background: var(--background-color, #333);font-size: 0.75rem;border: 1px solid var(--accent);white-space: nowrap;cursor: pointer;color: var(--text-color, #fff);}
-        .scdn-cat-chip.scdn-active { background: var(--primary-color, #10b981); color: #000; font-weight: bold; }
+        .scdn-cat-chip {padding: 5px 12px;border-radius: 10px; font-weight: bold; background: var(--backgroundColor, #242424);font-size: 0.75rem;border: 1px solid var(--borderColor, #444444);white-space: nowrap;cursor: pointer;color: var(--textColor, #f4f4f4);}
+        .scdn-cat-chip.scdn-active, .scdn-cat-chip:hover { background: var(--activeColor, #00ddaa);}
 
         .scdn-content { flex: 1; overflow-y: auto; padding: 12px; }
-        .scdn-section-title { font-size: 0.7rem; color: var(--primary-color, #10b981); text-transform: uppercase; margin: 15px 0 8px 0; letter-spacing: 1px; font-weight: bold; }
+        .scdn-section-title { font-size: 0.7rem; color: var(--activeColor, #00ddaa); text-transform: uppercase; margin: 15px 0 8px 0; letter-spacing: 1px; font-weight: bold; }
 
-        .scdn-loader-spinner { display: flex; justify-content: center; align-items: center; margin: 15px 0; }
-        .scdn-spinner { width: 24px; height: 24px; border: 3px solid rgba(255, 255, 255, 0.1); border-top-color: var(--active-color, #10b981); border-radius: 50%; animation: scdn-spin 0.8s linear infinite; }
-        @keyframes scdn-spin { to { transform: rotate(360deg); } }
+        .scdn-loader-div { display: flex; justify-content: center; align-items: center; margin: 15px 0; }
+        .scdn-loader {fill: var(--activeColor, #00ddaa); width: 32px; height: 32px; transform-origin:center;animation:cdn_loading .75s step-end infinite;}
+        @keyframes cdn_loading{8.3%{transform:rotate(30deg)}16.6%{transform:rotate(60deg)}25%{transform:rotate(90deg)}33.3%{transform:rotate(120deg)}41.6%{transform:rotate(150deg)}50%{transform:rotate(180deg)}58.3%{transform:rotate(210deg)}66.6%{transform:rotate(240deg)}75%{transform:rotate(270deg)}83.3%{transform:rotate(300deg)}91.6%{transform:rotate(330deg)}100%{transform:rotate(360deg)}}
 
-        .scdn-card { background: var(--background-color, #242424); border-radius: 8px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--border-color, #333); transition: 0.2s; }
-        .scdn-card:hover { border-color: var(--primary-color, #10b981); }
+        .scdn-card { background: var(--backgroundColor, #242424); border-radius: 20px; padding: 12px; margin-bottom: 10px; border: 1px solid var(--borderColor, #444444); transition: 0.2s; }
+        .scdn-card:hover { border-color: var(--activeColor, #00ddaa); }
         .scdn-card-main { display: flex; justify-content: space-between; align-items: flex-start; }
-        .scdn-card-lib { display: flex; align-items: center; gap: 12px; }
-        .scdn-card-icon-box { width: 40px; height: 40px; background: var(--bg-color, #1a1a1a); border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; border: 1px solid var(--border-color, #333); }
+        .scdn-card-lib { display: flex; align-items: flex-start; gap: 12px; }
+        .scdn-card-icon-box { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; border: 1px solid var(--borderColor, #444444); }
         .scdn-card-img { width: 24px; height: 24px; object-fit: contain; z-index: 2; }
-        .scdn-card-fallback { position: absolute; font-weight: bold; font-size: 1.2rem; color: var(--active-color, #10b981); z-index: 1; }
+        .scdn-card-fallback { position: absolute; font-weight: bold; font-size: 1.5rem; color: var(--activeColor, #00ddaa); z-index: 1; }
         
         .scdn-card-name-wrapper { display: flex; align-items: center; gap: 6px; }
         .scdn-card-name { font-weight: 600; font-size: 0.95rem; }
-        .scdn-card-size-badge { font-size: 0.65rem; background: var(--bg-color, #111); padding: 1px 4px; border-radius: 3px; border: 1px solid var(--border-color, #444); color: #aaa; }
+        .scdn-card-size-badge { font-size: 0.65rem; background: var(--backgroundColor, #242424); padding: 1px 4px; border-radius: 3px; border: 1px solid var(--borderColor, #444444); color: var(--textColor, #f4f4f4); }
         .scdn-card-sub { font-size: 0.7rem; opacity: 0.6; margin-top: 2px; }
         
-        .scdn-card-actions { display: flex; align-items: center; gap: 4px; }
-        .scdn-btn-action { background: none; border: none; color: var(--text-color, #fff); padding: 5px; cursor: pointer; opacity: 0.4; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; }
-        .scdn-btn-action.scdn-active { opacity: 1; color: var(--active-color, #10b981); }
-        .scdn-ver-select { background: var(--bg-color, #111); color: var(--text-color, #fff); height: fit-content; border: 1px solid var(--border-color, #444); font-size: 0.7rem; padding: 2px; border-radius: 4px; }
-
-        .scdn-card-footer { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; border-top: 1px solid var(--border-color, #333); padding-top: 10px; }
-        .scdn-badge { padding: 4px 8px; font-size: 0.7rem; border-radius: 4px; background: var(--bg-color, #1a1a1a); border: 1px solid var(--border-color, #444); color: var(--text-color, #fff); text-decoration: none; display: flex; align-items: center; gap: 4px; cursor: pointer; }
-        .scdn-badge.scdn-primary { border-color: var(--active-color, #10b981); color: var(--active-color, #10b981); font-weight: bold; }
+        .scdn-card-actions { display: flex; align-items: center; gap: 4px;width: 120px; }
+        .scdn-btn-action { background: none; border: none; color: var(--textColor, #f4f4f4); padding: 3px; cursor: pointer; opacity: 0.4; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; }
+        .scdn-btn-action.scdn-active { opacity: 1; color: var(--activeColor, #00ddaa); }
+        .scdn-card-actions .scdn-btn-action:hover {scale: 1.1;}
+        .scdn-card-actions .scdn-btn-action svg { width: 16px; height: 16px; }
+        .scdn-ver-select {-webkit-appearance: none; appearance: none ; background: var(--backgroundColor, #242424); color: var(--textColor, #f4f4f4); height: fit-content; border: 1px solid var(--borderColor, #444444); font-size: 0.7rem; padding: 2px; border-radius: 8px; }
+        .scdn-ver-select:focus, .scdn-ver-select:active {border-color: var(--activeColor, #00ddaa);}
+        
+        .scdn-card-footer { display: flex; flex-wrap: wrap; justify-content: space-evenly; margin-top: 10px; border-top: 1px solid var(--borderColor, #444444); padding-top: 10px; }
+        .scdn-badge { padding: 4px 8px; font-size: 0.7rem; border-radius: 10px; background: var(--backgroundColor, #242424); border: 1px solid var(--borderColor, #444444); color: var(--textColor, #f4f4f4); text-decoration: none; display: flex; align-items: center; gap: 4px; cursor: pointer; }
+        .scdn-badge.scdn-primary { border-color: var(--activeColor, #00ddaa); color: var(--activeColor, #00ddaa); font-weight: bold; }
+        .scdn-card-footer .scdn-badge:hover {scale: 1.1;}
+        #scdn-save-custom-btn.scdn-badge:hover {scale: 1.05;}
         .scdn-badge svg { width: 12px; height: 12px; }
 
-        .scdn-peer-tip { font-size: 0.7rem; color: var(--active-color, #10b981); opacity: 0.8; margin-top: 5px; display: flex; align-items: center; gap: 4px; }
+        .scdn-peer-tip { font-size: 0.7rem; color: var(--activeColor, #00ddaa); opacity: 0.8; margin-top: 5px; display: flex; align-items: center; gap: 4px; }
 
-        .scdn-custom-input { background: var(--bg-color, #111); border: 1px solid var(--border-color, #444); color: #fff; padding: 8px; border-radius: 4px; font-size: 0.8rem; width: 100%; outline: none; }
-        .scdn-custom-input:focus { border-color: var(--active-color, #10b981); }
+        .scdn-custom-input { background: var(--backgroundColor, #242424); border: 1px solid var(--borderColor, #444444); color: var(--textColor, #f4f4f4); padding: 8px; border-radius: 10px; font-size: 0.8rem; width: 100%; outline: none; }
+        .scdn-custom-input:focus { border-color: var(--activeColor, #00ddaa); }
 
-        .scdn-bundle-fab { position: fixed; bottom: 20px; right: 20px; background: var(--primary-color, #10b981); color: #000; width: 55px; height: 55px; border-radius: 8px; display: none; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.4); border: none; z-index: 99; cursor: pointer; }
+        .scdn-bundle-fab { position: fixed; bottom: 20px; right: 20px; background: var(--activeColor, #00ddaa); color:var(--textColor, #f4f4f4); width: 55px; height: 55px; border-radius: 20px; display: none; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.4); border: none; z-index: 99; cursor: pointer; }
         .scdn-bundle-fab.scdn-show { display: flex; }
         .scdn-bundle-fab svg { width: 35px; height: 35px; }
 
         .scdn-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
         .scdn-modal.scdn-show { display: flex; }
-        .scdn-modal-box { background: var(--background-color, #242424); width: 100%; max-width: 400px; padding: 20px; border-radius: 10px; border: 1px solid var(--border-color, #333); }
-        .scdn-modal-code { background: var(--background-color, #000); padding: 12px; border-radius: 4px; font-family: monospace; font-size: 0.75rem; color: #10b981; overflow: auto; margin: 15px 0; white-space: pre-wrap; word-break: break-all; max-height: 250px; border: 1px solid #333; }
+        .scdn-modal-box { background: var(--backgroundColor, #242424); width: 100%; max-width: 400px; padding: 20px; border-radius: 20px; border: 1px solid var(--borderColor, #444444); }
+        .scdn-modal-code { background: var(--backgroundColor, #242424); padding: 12px; border-radius: 10px; font-family: monospace; font-size: 0.75rem; color:var(--activeColor, #00ddaa); overflow: auto; margin: 15px 0; white-space: pre-wrap; word-break: break-all; max-height: 250px; border: 1px solid var(--activeColor, #00ddaa); }
       </style>
 
       <div class="scdn-wrap">
@@ -228,9 +237,7 @@ class SelectCDNPlugin {
             <div id="scdn-curated-list"></div>
           </div>
           
-          <div class="scdn-loader-spinner" id="scdn-loader" style="display:none">
-            <div class="scdn-spinner"></div>
-          </div>
+          <div class="scdn-loader-div" id="scdn-loader-div" style="display:none;">${this.icons.scdbLoader}</div>
 
           <div id="scdn-online-section" style="display:none">
             <div class="scdn-section-title">Global results (cdnjs)</div>
@@ -270,7 +277,7 @@ class SelectCDNPlugin {
           this.fetchOnline(val);
         } else {
           this.$page.querySelector('#scdn-online-section').style.display = 'none';
-          this.$page.querySelector('#scdn-loader').style.display = 'none';
+          this.$page.querySelector('#scdn-loader-div').style.display = 'none';
         }
       }, 450);
     };
@@ -285,7 +292,7 @@ class SelectCDNPlugin {
   }
 
   async fetchOnline(q) {
-    const loader = this.$page.querySelector('#scdn-loader');
+    const loader = this.$page.querySelector('#scdn-loader-div');
     if (loader) loader.style.display = 'block';
 
     if (!navigator.onLine) {
@@ -456,10 +463,11 @@ class SelectCDNPlugin {
             </div>
           </div>
           <div style="display: flex; flex-direction: column; gap: 8px;">
-            <input type="text" id="scdn-cust-name" placeholder="Library Name (e.g., Lodash)" class="scdn-custom-input" autocomplete="off">
-            <input type="text" id="scdn-cust-url" placeholder="CDN Link/URL" class="scdn-custom-input" autocomplete="off">
-            <input type="text" id="scdn-cust-script" placeholder="HTML script/link tag (or leave blank to auto-generate)" class="scdn-custom-input" autocomplete="off">
-            <input type="text" id="scdn-cust-docs" placeholder="Documentation URL (Optional)" class="scdn-custom-input" autocomplete="off">
+            <input type="text" id="scdn-cust-name" placeholder="Library Name (e.g., Lodash)" value="ColorPickUp" class="scdn-custom-input" autocomplete="off">
+            <input type="text" id="scdn-cust-icon" placeholder="https://cdn.simpleicons.org/lodash/3492FF" value="https://mainroute-core.github.io/ColorPickUp/src/512.png" class="scdn-custom-input" autocomplete="off">
+            <input type="text" id="scdn-cust-url" placeholder="CDN Link/URL" value="https://cdn.jsdelivr.net/gh/MainRoute-Core/ColorPickUp@latest/dist/colorpickup.min.js" class="scdn-custom-input" autocomplete="off">
+            <input type="text" id="scdn-cust-script" placeholder="HTML script/link tag (or leave blank to auto-generate)" value="<script src='https://cdn.jsdelivr.net/gh/MainRoute-Core/ColorPickUp@latest/dist/colorpickup.min.js'></script><link href='https://cdn.jsdelivr.net/gh/MainRoute-Core/ColorPickUp@latest/dist/colorpickup.min.css' rel='stylesheet'>" class="scdn-custom-input" autocomplete="off">
+            <input type="text" id="scdn-cust-docs" placeholder="Documentation URL (Optional)" value="https://mainroute-core.github.io/ColorPickUp/" class="scdn-custom-input" autocomplete="off">
             <button class="scdn-badge scdn-primary" id="scdn-save-custom-btn" style="width: 100%; border: none; padding: 10px; display: block; text-align: center;border:0.2px solid var(--primary-color);">Save Library</button>
           </div>
         </div>
@@ -485,6 +493,7 @@ class SelectCDNPlugin {
     if (!btn) return;
     btn.onclick = () => {
       const name = this.$page.querySelector('#scdn-cust-name').value.trim();
+      const logoUrl = this.$page.querySelector('#scdn-cust-icon').value.trim();
       const url = this.$page.querySelector('#scdn-cust-url').value.trim();
       let script = this.$page.querySelector('#scdn-cust-script').value.trim();
       const docs = this.$page.querySelector('#scdn-cust-docs').value.trim() || '#';
@@ -509,7 +518,7 @@ class SelectCDNPlugin {
         url,
         script,
         docs,
-        logoUrl: "",
+        logoUrl,
         size: "Custom",
         npm: "N/A",
         desc: "User saved CDN link.",

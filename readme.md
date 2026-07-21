@@ -2,14 +2,14 @@
 
 > A minimal, clean utility to manage, download, and directly insert popular CDN dependencies into your project.
 
-![Version](https://img.shields.io/badge/version-v1.1.0-blue)
+![Version](https://img.shields.io/badge/version-v1.2.0-blue)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
 ![Status](https://img.shields.io/badge/status-Active-success)
 
 ---
 
 > [!NOTE]
-> This plugin is open for public use and modifications. You are welcome to review, fork, and build upon this code to suit your development environment.
+> I Build This Plugin For My Personal Use And Everyone Is Able To Use This If They Want And Trust You Are Able To Review and Build Your Own Ahead On This Code.
 
 ## ✨ Features
 
