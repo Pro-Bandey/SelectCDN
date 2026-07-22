@@ -185,12 +185,12 @@ class SelectCDNPlugin {
         .scdn-card-size-badge { font-size: 0.65rem; background: var(--backgroundColor, #242424); padding: 1px 4px; border-radius: 3px; border: 1px solid var(--borderColor, #444444); color: var(--textColor, #f4f4f4); }
         .scdn-card-sub { font-size: 0.7rem; opacity: 0.6; margin-top: 2px; }
         
-        .scdn-card-actions { display: flex; align-items: center; gap: 4px;width: 120px; }
+        .scdn-card-actions { display: flex; align-items: center; justify-content:flex-enf; gap: 4px;width: 120px; }
         .scdn-btn-action { background: none; border: none; color: var(--textColor, #f4f4f4); padding: 3px; cursor: pointer; opacity: 0.4; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; }
         .scdn-btn-action.scdn-active { opacity: 1; color: var(--activeColor, #00ddaa); }
         .scdn-card-actions .scdn-btn-action:hover {scale: 1.1;}
         .scdn-card-actions .scdn-btn-action svg { width: 16px; height: 16px; }
-        .scdn-ver-select {-webkit-appearance: none; appearance: none ; background: var(--backgroundColor, #242424); color: var(--textColor, #f4f4f4); height: fit-content; border: 1px solid var(--borderColor, #444444); font-size: 0.7rem; padding: 2px; border-radius: 8px; }
+        .scdn-ver-select {-webkit-appearance: none; appearance: none ; width:100%; background: var(--backgroundColor, #242424); color: var(--textColor, #f4f4f4); height: fit-content; border: 1px solid var(--borderColor, #444444); font-size: 0.7rem; padding: 3px 8px; border-radius: 5px; }
         .scdn-ver-select:focus, .scdn-ver-select:active {border-color: var(--activeColor, #00ddaa);}
         
         .scdn-card-footer { display: flex; flex-wrap: wrap; justify-content: space-evenly; margin-top: 10px; border-top: 1px solid var(--borderColor, #444444); padding-top: 10px; }
