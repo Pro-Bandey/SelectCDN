@@ -9,7 +9,8 @@
 ---
 
 > [!NOTE]
-> I Build This Plugin For My Personal Use And Everyone Is Able To Use This If They Want And Trust You Are Able To Review and Build Your Own Ahead On This Code.
+>
+> I BUILD THIS PLUGIN FOR MY PERSONAL USE AND EVERYONE IS ABLE TO USE THIS IF THEY WANT AND TRUST YOU ARE ABLE TO REVIEW AND BUILD YOUR OWN AHEAD ON THIS CODE.
 
 ## ✨ Features
 

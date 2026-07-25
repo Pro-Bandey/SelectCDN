@@ -64,6 +64,12 @@ npm run build
 
 Create a production build.
 
+```bash
+npm run publish
+```
+
+Publishing new/Update production build to [Acode.app](https://Acode.app/).
+
 ---
 
 ```bash
