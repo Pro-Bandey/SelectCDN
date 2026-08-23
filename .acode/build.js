@@ -1,6 +1,7 @@
+// .acode/build.js
+
 const path = require("path");
 const fs = require("fs");
-const { execSync } = require("child_process");
 const esbuild = require("esbuild");
 const JSZip = require("jszip");
 
@@ -19,25 +20,27 @@ const pluginMeta = JSON.parse(fs.readFileSync(PLUGIN_JSON_PATH, "utf8"));
 const pluginName = pluginMeta.name ? pluginMeta.name.replace(/[^a-zA-Z0-9_-]/g, "") : "plugin";
 const outputZipPath = path.join(DIST_DIR, `${pluginName}.zip`);
 
-function updateChangelog() {
-  let gitCommitLogs = "";
-  try {
-    gitCommitLogs = execSync('git log -1 --pretty=format:"* %s (%h)"').toString().trim();
-  } catch (e) {
-    gitCommitLogs = `* Build generated on ${new Date().toISOString()}`;
+/**
+ * Validates that src/changelog.md exists and contains notes for the current version.
+ * Does NOT overwrite or inject git commits automatically.
+ */
+function validateChangelog() {
+  if (!fs.existsSync(CHANGELOG_PATH)) {
+    console.warn("⚠️ Warning: src/changelog.md is missing. Creating an initial template...");
+    const initialContent = `# Changelog\n\n## v${pluginMeta.version || "1.0.0"}\n- Initial release\n`;
+    fs.writeFileSync(CHANGELOG_PATH, initialContent, "utf8");
+    return;
   }
 
-  const versionHeader = `## Version ${pluginMeta.version || "1.0.0"} - ${new Date().toISOString().split("T")[0]}`;
-  let currentChangelog = "";
+  const changelogContent = fs.readFileSync(CHANGELOG_PATH, "utf8");
+  const currentVersion = pluginMeta.version;
 
-  if (fs.existsSync(CHANGELOG_PATH)) {
-    currentChangelog = fs.readFileSync(CHANGELOG_PATH, "utf8");
-  }
-
-  if (!currentChangelog.includes(versionHeader)) {
-    const updated = `${versionHeader}\n${gitCommitLogs}\n\n${currentChangelog}`;
-    fs.writeFileSync(CHANGELOG_PATH, updated, "utf8");
-    console.log("📝 Updated changelog.md");
+  // Check if version is mentioned in changelog (e.g., "1.2.0" or "v1.2.0")
+  if (currentVersion && !changelogContent.includes(currentVersion)) {
+    console.warn(`⚠️ Warning: Current version (v${currentVersion}) was not found in src/changelog.md.`);
+    console.warn(`💡 Tip: Update src/changelog.md with your release notes before publishing.`);
+  } else {
+    console.log(`📄 Changelog validated for version v${currentVersion}`);
   }
 }
 
@@ -46,7 +49,8 @@ async function bundlePlugin() {
     fs.mkdirSync(DIST_DIR, { recursive: true });
   }
 
-  updateChangelog();
+  // Check manual changelog
+  validateChangelog();
 
   console.log("📦 Compiling plugin source...");
   const buildResult = await esbuild.build({
@@ -79,13 +83,12 @@ async function bundlePlugin() {
     zip.file("readme.md", fs.readFileSync(readmePath));
   }
 
-  // 5. Changelog
+  // 5. Changelog (Preserves developer's exact manual entries)
   if (fs.existsSync(CHANGELOG_PATH)) {
     zip.file("changelog.md", fs.readFileSync(CHANGELOG_PATH));
   }
 
   // 6. Extra files/ directory
-  const filesDir = path.join(SRC_DIR, "files");
   function addDirectoryToZip(currentPath, zipTarget) {
     if (!fs.existsSync(currentPath)) return;
     const items = fs.readdirSync(currentPath);
@@ -101,6 +104,7 @@ async function bundlePlugin() {
     }
   }
 
+  const filesDir = path.join(SRC_DIR, "files");
   if (fs.existsSync(filesDir)) {
     const filesZipFolder = zip.folder("files");
     addDirectoryToZip(filesDir, filesZipFolder);

@@ -2,7 +2,7 @@
 
 > A minimal, clean utility to manage, download, and directly insert popular CDN dependencies into your project.
 
-![Version](https://img.shields.io/badge/version-v1.2.0-blue)
+![Version](https://img.shields.io/badge/version-v1.3.0-blue)
 ![License](https://img.shields.io/badge/license-Apache--2.0-green)
 ![Status](https://img.shields.io/badge/status-Active-success)
 
