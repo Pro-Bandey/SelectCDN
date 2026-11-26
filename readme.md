@@ -30,20 +30,16 @@
 
 <br>
 
-<p align="center">
-  <img src="https://pro-bandey.github.io/shots/SelectCDN/001.png" width="45%" alt="SelectCDN Screenshot 1">
-  <img src="https://pro-bandey.github.io/shots/SelectCDN/002.png" width="45%" alt="SelectCDN Screenshot 2">
-</p>
-
-<p align="center">
-  <img src="https://pro-bandey.github.io/shots/SelectCDN/003.png" width="45%" alt="SelectCDN Screenshot 3">
-  <img src="https://pro-bandey.github.io/shots/SelectCDN/004.png" width="45%" alt="SelectCDN Screenshot 4">
-</p>
-
-<p align="center">
-  <img src="https://pro-bandey.github.io/shots/SelectCDN/005.png" width="45%" alt="SelectCDN Screenshot 5">
-  <img src="https://pro-bandey.github.io/shots/SelectCDN/006.png" width="45%" alt="SelectCDN Screenshot 6">
-</p>
+<center>
+  <div>
+  <img src="https://pro-bandey.github.io/shots/SelectCDN/001.png" width="280px" alt="SelectCDN Screenshot 1">
+  <img src="https://pro-bandey.github.io/shots/SelectCDN/002.png" width="280px" alt="SelectCDN Screenshot 2">
+  <img src="https://pro-bandey.github.io/shots/SelectCDN/003.png" width="280px" alt="SelectCDN Screenshot 3">
+  <img src="https://pro-bandey.github.io/shots/SelectCDN/004.png" width="280px" alt="SelectCDN Screenshot 4">
+  <img src="https://pro-bandey.github.io/shots/SelectCDN/005.png" width="280px" alt="SelectCDN Screenshot 5">
+  <img src="https://pro-bandey.github.io/shots/SelectCDN/006.png" width="280px" alt="SelectCDN Screenshot 6">
+  </div>
+</center>
 
 </details>
 
